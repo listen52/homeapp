@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">我的信息</view>
+    <view class="title">我的</view>
+    <view class="subtitle">口味偏好会参与推荐，热量只统计厨师标记完成的菜。</view>
+  </view>
+
+  <view class="panel form">
+    <input class="input" placeholder="昵称" value="{{form.nickname}}" bindinput="setField" data-key="nickname" />
+    <view class="label">喜欢的口味</view>
+    <view class="chips wrap">
+      <view wx:for="{{tasteTagOptions}}" wx:key="label" class="chip {{item.selected ? 'active' : ''}}" bindtap="toggleTaste" data-tag="{{item.label}}">{{item.label}}</view>
+    </view>
+    <textarea class="textarea" placeholder="自由备注，比如喜欢少油、微辣、不要太咸" value="{{form.taste_note}}" bindinput="setField" data-key="taste_note" />
+    <view class="grid-two">
+      <input class="input" type="number" placeholder="最低热量" value="{{form.calorie_min}}" bindinput="setField" data-key="calorie_min" />
+      <input class="input" type="number" placeholder="最高热量" value="{{form.calorie_max}}" bindinput="setField" data-key="calorie_max" />
+    </view>
+    <button class="button" bindtap="save">保存信息</button>
+  </view>
+
+  <view class="section-title">摄入热量</view>
+  <view class="panel">
+    <view class="chips">
+      <view wx:for="{{ranges}}" wx:key="value" class="chip {{calorieRange === item.value ? 'active' : ''}}" bindtap="setRange" data-value="{{item.value}}">{{item.label}}</view>
+    </view>
+    <view class="calorie-total">{{stats.total_calories || 0}}<text> kcal</text></view>
+    <view class="dish-meta">已完成菜品 {{stats.item_count || 0}} 道</view>
+    <view class="chart-card">
+      <canvas canvas-id="calorieChart" class="calorie-chart"></canvas>
+      <view wx:if="{{!stats.total_calories}}" class="chart-empty">这个时间段还没有已完成菜品</view>
+    </view>
+    <view wx:for="{{stats.items}}" wx:key="item_id" class="order-item">
+      <view class="row space">
+        <view class="item-name">{{item.dish_name}}</view>
+        <view class="status">{{item.calories}} kcal</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="profile-actions">
+    <button class="button ghost" bindtap="goChef">厨师入口</button>
+    <button class="button ghost" bindtap="logout">退出登录</button>
+  </view>
+</view>

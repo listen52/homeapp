@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">菜品管理</view>
+    <view class="title">新增菜品</view>
+  </view>
+
+  <view class="panel form">
+    <input class="input" placeholder="菜名" value="{{form.name}}" bindinput="setField" data-key="name" />
+    <input class="input" placeholder="分类：荤菜/素菜/汤/凉菜/主食" value="{{form.category}}" bindinput="setField" data-key="category" />
+    <input class="input" type="number" placeholder="每盘热量 kcal" value="{{form.calories_per_plate}}" bindinput="setField" data-key="calories_per_plate" />
+    <input class="input" type="number" placeholder="辣度 0-4" value="{{form.spicy_level}}" bindinput="setField" data-key="spicy_level" />
+    <textarea class="textarea" placeholder="描述" value="{{form.description}}" bindinput="setField" data-key="description" />
+    <input class="input" placeholder="口味标签，用逗号分隔" value="{{flavorText}}" bindinput="setTags" data-key="flavorText" />
+    <input class="input" placeholder="健康/场景标签，如适合感冒,低热量" value="{{healthText}}" bindinput="setTags" data-key="healthText" />
+    <input class="input" placeholder="食材，用逗号分隔" value="{{ingredientText}}" bindinput="setTags" data-key="ingredientText" />
+    <input class="input" placeholder="图片路径，可先不填" value="{{form.image_url}}" bindinput="setField" data-key="image_url" />
+    <button class="button" bindtap="submit">保存菜品</button>
+  </view>
+</view>

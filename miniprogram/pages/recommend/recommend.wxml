@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">不知道吃什么</view>
+    <view class="title">今日推荐</view>
+    <view class="subtitle">{{weather.city || '长沙'}} {{weather.weather || '天气读取中'}} {{weather.temperature ? weather.temperature + '°C' : ''}}</view>
+  </view>
+
+  <view class="panel filters">
+    <view class="chips">
+      <view wx:for="{{ranges}}" wx:key="label" class="chip {{activeRange === item.label ? 'active' : ''}}" bindtap="setRange" data-item="{{item}}">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">推荐菜</view>
+  <view wx:for="{{items}}" wx:key="id" wx:for-item="rec" class="dish-card">
+    <image class="dish-image" src="{{apiBase}}{{rec.dish.image_url}}" mode="aspectFill" />
+    <view class="dish-body">
+      <view class="row space">
+        <view class="dish-name">{{rec.dish.name}}</view>
+        <view class="dish-meta">{{rec.score}} 分</view>
+      </view>
+      <view class="dish-meta">约 {{rec.dish.calories_per_plate}} kcal/盘 · 辣度 {{rec.dish.spicy_level}}/4</view>
+      <view>
+        <text wx:for="{{rec.reasons}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

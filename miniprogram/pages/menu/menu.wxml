@@ -1,0 +1,142 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">今日想吃什么</view>
+    <view class="title">点菜</view>
+    <view class="subtitle">搜索菜名、食材或场景，比如“感冒”“清淡”“下饭”。</view>
+  </view>
+
+  <view class="recommend-panel">
+    <view class="row space">
+      <view>
+        <view class="eyebrow">今日推荐</view>
+        <view class="weather-line">{{weather.city || '长沙'}} {{weather.weather || '天气读取中'}} {{weather.temperature ? weather.temperature + '°C' : ''}}</view>
+      </view>
+      <view class="weather-reason">{{weatherReason}}</view>
+    </view>
+    <swiper class="rec-swiper" autoplay interval="2800" circular previous-margin="0rpx" next-margin="88rpx">
+      <swiper-item wx:for="{{recommendations}}" wx:key="id" wx:for-item="rec">
+        <view class="rec-card" bindtap="openOrder" data-dish="{{rec.dish}}">
+          <image class="rec-image" src="{{apiBase}}{{rec.dish.image_url}}" mode="aspectFill" />
+          <view class="rec-copy">
+            <view class="rec-name">{{rec.dish.name}}</view>
+            <view class="dish-meta">约 {{rec.dish.calories_per_plate}} kcal/盘</view>
+            <view class="dish-meta">{{rec.reason_text}}</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="panel filters">
+    <input class="input" placeholder="搜索菜品、热量偏好、感冒可吃" value="{{q}}" bindinput="onSearch" confirm-type="search" />
+    <view class="chips">
+      <view wx:for="{{categories}}" wx:key="*this" class="chip {{category === item ? 'active' : ''}}" bindtap="setCategory" data-value="{{item}}">{{item || '全部'}}</view>
+    </view>
+    <view class="chips">
+      <view wx:for="{{calorieRanges}}" wx:key="label" class="chip {{calorieLabel === item.label ? 'active' : ''}}" bindtap="setCalories" data-item="{{item}}">{{item.label}}</view>
+    </view>
+    <view class="chips">
+      <view wx:for="{{spicyRanges}}" wx:key="label" class="chip {{spicyLabel === item.label ? 'active' : ''}}" bindtap="setSpicy" data-item="{{item}}">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">菜单</view>
+  <view wx:if="{{!dishes.length}}" class="empty">
+    暂时没有符合条件的菜
+    <button class="button empty-action" bindtap="openCustom">直接告诉厨师想吃什么</button>
+  </view>
+  <view wx:for="{{dishes}}" wx:key="id" class="dish-card">
+    <image class="dish-image" src="{{apiBase}}{{item.image_url}}" mode="aspectFill" />
+    <view class="dish-body">
+      <view class="row space">
+        <view class="dish-name">{{item.name}}</view>
+        <view class="dish-meta">约 {{item.calories_per_plate}} kcal/盘</view>
+      </view>
+      <view class="dish-meta">{{item.category}} · 辣度 {{item.spicy_level}}/4</view>
+      <view>
+        <text wx:for="{{item.flavor_tags}}" wx:key="*this" class="tag">{{item}}</text>
+        <text wx:for="{{item.health_tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+      <button class="button order-btn" bindtap="openOrder" data-dish="{{item}}">点这道</button>
+    </view>
+  </view>
+
+  <view class="floating-actions {{showFilterFab ? 'visible' : ''}}">
+    <view class="filter-fab custom" bindtap="openCustom">想吃</view>
+    <view class="filter-fab" bindtap="openFilter">筛选</view>
+  </view>
+
+  <view class="filter-overlay" wx:if="{{filterOpen}}">
+    <view class="filter-mask" bindtap="closeFilter"></view>
+    <view class="filter-popover">
+      <view class="row space">
+        <view>
+          <view class="eyebrow">快速筛选</view>
+          <view class="dish-name">找想吃的菜</view>
+        </view>
+        <button class="mini-button" bindtap="closeFilter">关闭</button>
+      </view>
+      <input class="input" placeholder="搜索菜品、食材、感冒、清淡、下饭" value="{{q}}" bindinput="onSearch" confirm-type="search" />
+      <view class="chips">
+        <view wx:for="{{categories}}" wx:key="*this" class="chip {{category === item ? 'active' : ''}}" bindtap="setCategory" data-value="{{item}}">{{item || '全部'}}</view>
+      </view>
+      <view class="chips">
+        <view wx:for="{{calorieRanges}}" wx:key="label" class="chip {{calorieLabel === item.label ? 'active' : ''}}" bindtap="setCalories" data-item="{{item}}">{{item.label}}</view>
+      </view>
+      <view class="chips">
+        <view wx:for="{{spicyRanges}}" wx:key="label" class="chip {{spicyLabel === item.label ? 'active' : ''}}" bindtap="setSpicy" data-item="{{item}}">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="filter-overlay" wx:if="{{customOpen}}">
+    <view class="filter-mask" bindtap="closeCustom"></view>
+    <view class="filter-popover">
+      <view class="row space">
+        <view>
+          <view class="eyebrow">没找到想吃的菜</view>
+          <view class="dish-name">告诉厨师</view>
+        </view>
+        <button class="mini-button" bindtap="closeCustom">关闭</button>
+      </view>
+      <input class="input" placeholder="想吃什么，比如 酸辣鸡丁" value="{{customForm.name}}" bindinput="onCustomField" data-key="name" />
+      <view class="label">油</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.oil}}" wx:key="*this" class="chip {{customForm.oil_level === item ? 'active' : ''}}" bindtap="setCustomLevel" data-key="oil_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="label">盐</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.salt}}" wx:key="*this" class="chip {{customForm.salt_level === item ? 'active' : ''}}" bindtap="setCustomLevel" data-key="salt_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="label">辣椒</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.chili}}" wx:key="*this" class="chip {{customForm.chili_level === item ? 'active' : ''}}" bindtap="setCustomLevel" data-key="chili_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <textarea class="textarea" placeholder="备注，比如家里有什么食材、想要什么做法" value="{{customForm.note}}" bindinput="onCustomField" data-key="note" />
+      <button class="button" bindtap="submitCustom">提交给厨师录入</button>
+    </view>
+  </view>
+
+  <view class="order-sheet" wx:if="{{selectedDish}}">
+    <view class="sheet-mask" bindtap="closeOrder"></view>
+    <view class="sheet-panel">
+      <view class="dish-name">{{selectedDish.name}}</view>
+      <view class="dish-meta">约 {{selectedDish.calories_per_plate}} kcal/盘</view>
+      <view class="label">油</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.oil}}" wx:key="*this" class="chip {{orderForm.oil_level === item ? 'active' : ''}}" bindtap="setLevel" data-key="oil_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="label">盐</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.salt}}" wx:key="*this" class="chip {{orderForm.salt_level === item ? 'active' : ''}}" bindtap="setLevel" data-key="salt_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="label" wx:if="{{showChili}}">辣椒</view>
+      <view class="chips wrap" wx:if="{{showChili}}">
+        <view wx:for="{{levels.chili}}" wx:key="*this" class="chip {{orderForm.chili_level === item ? 'active' : ''}}" bindtap="setLevel" data-key="chili_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="dish-meta no-chili" wx:else>这道菜默认不加辣椒</view>
+      <textarea class="textarea" placeholder="备注，比如不要葱、少放酱油" value="{{orderForm.note}}" bindinput="onNote" />
+      <button class="button" bindtap="submitOrder">提交给厨师</button>
+    </view>
+  </view>
+</view>

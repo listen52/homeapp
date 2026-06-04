@@ -1,0 +1,7 @@
+.env
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+family_menu.db
+/tmp/

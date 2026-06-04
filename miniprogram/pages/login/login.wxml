@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">长沙家常饭</view>
+    <view class="title">回家吃饭</view>
+    <view class="subtitle">家人点菜，厨师汇总，油盐辣和热量都提前说清楚。</view>
+  </view>
+
+  <view class="panel form">
+    <input class="input" placeholder="你的昵称" value="{{nickname}}" bindinput="onNickname" />
+    <input class="input" placeholder="家庭邀请码" value="{{inviteCode}}" bindinput="onInviteCode" />
+    <button class="button" loading="{{loading}}" bindtap="login">进入点菜</button>
+  </view>
+
+  <view class="panel chef-box" wx:if="{{user}}">
+    <view class="section-title compact">厨师身份</view>
+    <input class="input" password placeholder="厨师 PIN" value="{{chefPin}}" bindinput="onChefPin" />
+    <button class="button secondary" bindtap="bindChef">绑定厨师台</button>
+  </view>
+</view>

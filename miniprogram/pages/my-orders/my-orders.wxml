@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">点餐记录</view>
+    <view class="title">我的点餐</view>
+  </view>
+
+  <view wx:if="{{!orders.length}}" class="empty">还没有点餐</view>
+  <view wx:for="{{orders}}" wx:key="id" wx:for-item="order" class="panel order">
+    <view class="row space">
+      <view class="dish-name">{{order.display_title}}</view>
+      <view class="status">{{order.status_text}}</view>
+    </view>
+    <view wx:for="{{order.items}}" wx:key="id" wx:for-item="orderItem" class="order-item">
+      <view class="row space">
+        <view class="item-name">{{orderItem.dish.name}}</view>
+        <view class="status">{{orderItem.status_text}}</view>
+      </view>
+      <view class="dish-meta">油{{orderItem.oil_level}} / 盐{{orderItem.salt_level}} / 辣{{orderItem.chili_level}}</view>
+      <view class="dish-meta" wx:if="{{orderItem.note}}">备注：{{orderItem.note}}</view>
+      <view class="dish-meta" wx:if="{{orderItem.replacement_dish}}">厨师换成：{{orderItem.replacement_dish.name}}</view>
+      <view class="dish-meta" wx:if="{{orderItem.rejection_reason}}">原因：{{orderItem.rejection_reason}}</view>
+      <view class="action-row" wx:if="{{orderItem.can_edit}}">
+        <button size="mini" bindtap="openEdit" data-id="{{orderItem.id}}">修改</button>
+        <button size="mini" bindtap="deleteItem" data-id="{{orderItem.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="order-sheet" wx:if="{{selectedDish}}">
+    <view class="sheet-mask" bindtap="closeEdit"></view>
+    <view class="sheet-panel">
+      <view class="dish-name">{{selectedDish.name}}</view>
+      <view class="dish-meta">约 {{selectedDish.calories_per_plate}} kcal/盘</view>
+      <view class="label">油</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.oil}}" wx:key="*this" class="chip {{orderForm.oil_level === item ? 'active' : ''}}" bindtap="setLevel" data-key="oil_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="label">盐</view>
+      <view class="chips wrap">
+        <view wx:for="{{levels.salt}}" wx:key="*this" class="chip {{orderForm.salt_level === item ? 'active' : ''}}" bindtap="setLevel" data-key="salt_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="label" wx:if="{{showChili}}">辣椒</view>
+      <view class="chips wrap" wx:if="{{showChili}}">
+        <view wx:for="{{levels.chili}}" wx:key="*this" class="chip {{orderForm.chili_level === item ? 'active' : ''}}" bindtap="setLevel" data-key="chili_level" data-value="{{item}}">{{item}}</view>
+      </view>
+      <view class="dish-meta no-chili" wx:else>这道菜默认不加辣椒</view>
+      <textarea class="textarea" placeholder="备注，比如不要葱、少放酱油" value="{{orderForm.note}}" bindinput="onNote" />
+      <button class="button" bindtap="saveEdit">保存修改</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,75 @@
+.order {
+  margin-bottom: 20rpx;
+}
+
+.status {
+  color: #9d2f24;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.order-item {
+  padding: 18rpx 0;
+  border-top: 1rpx solid #eadfce;
+}
+
+.item-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.action-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.order-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.sheet-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 23, 19, 0.42);
+}
+
+.sheet-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30rpx;
+  background: #fffaf2;
+  border-radius: 28rpx 28rpx 0 0;
+}
+
+.wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.label {
+  margin-top: 22rpx;
+  color: #685f55;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 150rpx;
+  margin: 18rpx 0;
+  padding: 20rpx;
+  background: #fff;
+  border: 1rpx solid #eadfce;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+}
+
+.no-chili {
+  margin-top: 18rpx;
+}
